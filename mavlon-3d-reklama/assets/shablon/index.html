@@ -1,0 +1,27 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><title>3D reklama</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5/files/inter-tight-latin-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Inter Tight";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5/files/inter-tight-latin-ext-wght-normal.woff2") format("woff2");font-weight:100 900;unicode-range:U+0100-02BA,U+2190-22FF}
+@font-face{font-family:"Space Mono";src:url("https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5/files/space-mono-latin-700-normal.woff2") format("woff2");font-weight:700}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#07050d;position:relative;font-family:"Inter Tight",sans-serif}
+#oyna{position:absolute;inset:0;overflow:hidden}
+#oldin,#rek{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
+.yoz{position:absolute;left:0;width:100%;text-align:center;white-space:nowrap;font-weight:800;letter-spacing:-.04em;word-spacing:.06em;line-height:1.05;visibility:hidden}
+.yoz span{display:inline-block;will-change:transform}
+#konsept{position:absolute;left:0;width:100%;text-align:center;font-weight:600;letter-spacing:-.01em;opacity:0}
+#tash,#hosh,#bosh,#plash{display:none}
+/* "oyna" ko'rinishi */
+.oyna #tash{display:block;position:absolute;inset:0;width:1080px;height:1920px}
+.oyna #oyna{inset:auto;left:30px;top:590px;width:1020px;height:640px;border-radius:20px;background:#eee}
+.oyna #hosh{display:block;position:absolute;left:30px;top:590px;width:1020px;height:640px;border-radius:20px;box-shadow:inset 0 0 0 3px rgba(20,14,34,.95),0 0 0 5px #17131f,0 0 0 6px rgba(255,255,255,.16),0 30px 120px var(--nur)}
+.oyna #bosh{display:block;position:absolute;left:0;top:276px;width:1080px;text-align:center;color:#fff;font-weight:800;font-size:77px;letter-spacing:-.035em;word-spacing:.06em;line-height:1;white-space:nowrap}
+.oyna #bosh b{color:var(--r2);font-weight:800}
+.oyna #plash{display:block;position:absolute;left:50%;top:374px;transform:translateX(-50%);background:var(--r2);color:#15101f;border-radius:26px;padding:16px 32px 18px;font-weight:700;font-size:43px;letter-spacing:-.025em;white-space:nowrap;box-shadow:0 10px 0 color-mix(in srgb,var(--r2) 65%,#000),0 24px 60px #0008}
+.oyna #plash b{background:#15101f;color:var(--r2);border-radius:12px;padding:2px 14px 4px;font-weight:900}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"}}</script>
+<canvas id="tash" width="1080" height="1920"></canvas>
+<div id="oyna"><canvas id="oldin"></canvas><canvas id="rek"></canvas><div id="qatlam"></div><div id="konsept"></div></div>
+<div id="hosh"></div><div id="bosh"></div><div id="plash"></div>
+<script type="module" src="src/main.js"></script></html>
