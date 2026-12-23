@@ -17,4 +17,5 @@ if "playwright" not in yoq:
 a = Path(sys.argv[1]).resolve()
 if a.exists() and any(a.iterdir()): sys.exit(f"{a} bo'sh emas, tegmadim. Boshqa papka nomini ber")
 shutil.copytree(Path(__file__).parent.parent / "assets" / "shablon", a, dirs_exist_ok=True)
+(Path(a) / "assets" / "model").mkdir(parents=True, exist_ok=True)  # logotip va 3D modellar shu yerga tushadi
 print("Loyiha ochildi:", a); print("Hammasi joyida." if not yoq else "Avval yetishmaganini o'rnat: " + ", ".join(yoq))
